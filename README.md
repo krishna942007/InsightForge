@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InsightForge - AI Research Intelligence Platform
 
-## Getting Started
+InsightForge is a hackathon-winning, premium SaaS web application designed for modern scientific discovery. It features a fully interactive 3D knowledge graph, an AI research assistant, and a highly visual Framer Motion-powered dashboard.
 
-First, run the development server:
+## Tech Stack
+- **Frontend**: Next.js (App Router), React 18, TypeScript, TailwindCSS v4
+- **3D Engine**: Three.js, React Three Fiber, Framer Motion
+- **Data Viz**: D3.js (Timeline)
+- **Backend**: Next.js API Routes (stubbed for OpenAI, GraphQL, WebSockets)
+- **State**: Zustand
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Setup Instructions
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Prerequisites**
+   Ensure you have Node.js 18+ installed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. **Run the Development Server**
+   ```bash
+   cd insight-forge
+   npm install
+   npm run dev
+   ```
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features Included in this Repository
 
-## Learn More
+- **Landing Page**: A full cinematic landing page (`src/app/page.tsx`) with a 3D animated Hero background that is interactive to cursor hovers. Scroll interactions built with Framer Motion.
+- **3D Knowledge Graph**: The Hero section contains an interactive web of nodes (`src/components/3d/KnowledgeGraph.tsx`) computing edge distances and clustering.
+- **Research Dashboard**: A full glassmorphism UI dashboard (`src/app/dashboard/page.tsx`) with a collapsible sidebar.
+- **D3.js Timeline**: Inside the dashboard sits a custom SVG timeline tracking research activity.
+- **AI Streaming Assistant**: A fully stubbed OpenAI chat interface (`src/components/dashboard/AIAssistant.tsx`) showcasing text streaming and automated layout shifting.
+- **Stubbed Backend APIs**: Demonstration endpoints for connecting WebSockets, GraphQL, and OpenAI.
 
-To learn more about Next.js, take a look at the following resources:
+## Extending for the Hackathon
+To attach the real OpenAI SDK, open `src/app/api/ai/route.ts` and replace the mock stream generator with `openai.chat.completions.create` returning a standard Vercel AI SDK `StreamingTextResponse`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Built with React, Next.js, and Three.js.*
